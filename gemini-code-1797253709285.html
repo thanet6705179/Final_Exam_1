@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Quest | RPG Pomodoro Tracker</title>
+  <!-- Google Fonts: ฟอนต์แนว Pixel ผสมฟอนต์อ่านง่ายรองรับภาษาไทย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Press+Start+2P&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- ส่วนหัวเว็บ -->
+    <header class="app-header">
+      <h1 class="pixel-title">⚔️ STUDY QUEST</h1>
+      <p class="subtitle">เปลี่ยนการอ่านหนังสือให้เป็นการผจญภัย</p>
+    </header>
+
+    <!-- เนื้อหาหลัก 2 คอลัมน์ -->
+    <main class="dashboard-grid">
+      <!-- ฝั่งซ้าย: การ์ดตัวละคร RPG -->
+      <section class="card hero-card">
+        <div class="card-header">
+          <span class="badge-level" id="hero-level">LV. 1</span>
+          <span class="hero-class" id="hero-title">Novice Scholar</span>
+        </div>
+
+        <!-- อวาตาร์ตัวละคร (Pixel SVG ไม่ต้องพึ่งไฟล์รูปภายนอก) -->
+        <div class="avatar-box">
+          <svg viewBox="0 0 16 16" class="pixel-avatar" shape-rendering="crispEdges">
+            <!-- หมวกจอมเวท -->
+            <rect x="7" y="1" width="2" height="1" fill="#8b5cf6"/>
+            <rect x="6" y="2" width="4" height="1" fill="#8b5cf6"/>
+            <rect x="5" y="3" width="6" height="1" fill="#7c3aed"/>
+            <rect x="3" y="4" width="10" height="1" fill="#f59e0b"/>
+            <!-- ใบหน้า -->
+            <rect x="5" y="5" width="6" height="4" fill="#fde68a"/>
+            <rect x="6" y="6" width="1" height="1" fill="#1e293b"/>
+            <rect x="9" y="6" width="1" height="1" fill="#1e293b"/>
+            <!-- ชุดคลุม -->
+            <rect x="4" y="9" width="8" height="5" fill="#6d28d9"/>
+            <rect x="7" y="9" width="2" height="5" fill="#f59e0b"/>
+            <!-- คทา -->
+            <rect x="13" y="4" width="1" height="10" fill="#92400e"/>
+            <rect x="12" y="3" width="3" height="2" fill="#38bdf8"/>
+          </svg>
+        </div>
+
+        <!-- ชื่อตัวละคร (คลิกแก้ไขได้) -->
+        <div class="hero-name-group">
+          <input 
+            type="text" 
+            id="hero-name-input" 
+            class="hero-name-input" 
+            value="Student Hero" 
+            maxlength="20"
+            aria-label="ชื่อตัวละคร"
+          />
+          <small class="hint-text">คลิกที่ชื่อเพื่อเปลี่ยนชื่อตัวละคร</small>
+        </div>
+
+        <!-- หลอดค่าประสบการณ์ (EXP) -->
+        <div class="stat-group">
+          <div class="stat-label">
+            <span>EXP</span>
+            <span id="exp-text">0 / 100</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill exp-fill" id="exp-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- สถิติเบื้องต้น -->
+        <div class="hero-stats-grid">
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="sessions-count">0</span>
+            <span class="mini-stat-label">Focus รอบที่สำเร็จ</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="quests-count">0</span>
+            <span class="mini-stat-label">Quest ที่สำเร็จ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ฝั่งขวา: นาฬิกาจับเวลา Pomodoro -->
+      <section class="card timer-card">
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="focus" id="btn-focus">
+            🔥 Focus (25:00)
+          </button>
+          <button class="mode-btn" data-mode="break" id="btn-break">
+            ☕ Short Break (05:00)
+          </button>
+        </div>
+
+        <div class="timer-display-box">
+          <div class="timer-digits" id="timer-display">25:00</div>
+          <p class="timer-status" id="timer-status">พร้อมเริ่มภารกิจอ่านหนังสือหรือยัง?</p>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btn-start">▶ Start</button>
+          <button class="btn btn-secondary" id="btn-pause" disabled>⏸ Pause</button>
+          <button class="btn btn-danger" id="btn-reset">↺ Reset</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
